@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>Toss — Make the call</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Toss home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>TOSS</span>
+        </a>
+        <div class="tabs" role="tablist" aria-label="Toss mode">
+          <button class="tab active" id="coin-tab" role="tab" aria-selected="true" data-mode="coin">Coin</button>
+          <button class="tab" id="dice-tab" role="tab" aria-selected="false" data-mode="dice">Dice</button>
+        </div>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <div class="result-copy">
+          <p class="eyebrow" id="eyebrow">THE RESULT IS</p>
+          <h1 id="result-title">Heads</h1>
+        </div>
+
+        <div class="object-wrap" id="object-wrap">
+          <div class="coin" id="coin" role="img" aria-label="Heads">
+            <div class="coin-face coin-heads"><span>H</span><small>HEADS</small></div>
+            <div class="coin-face coin-tails"><span>T</span><small>TAILS</small></div>
+          </div>
+
+          <div class="dice hidden" id="dice" role="img" aria-label="Dice showing 1">
+            <span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span>
+            <span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span>
+            <span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span>
+          </div>
+        </div>
+
+        <button class="toss-button" id="toss-button">
+          <span id="button-label">TOSS COIN</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+        </button>
+        <p class="keyboard-hint"><kbd>Space</kbd> to toss</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

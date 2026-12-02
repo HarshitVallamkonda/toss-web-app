@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root { font-family: 'DM Sans', sans-serif; color: #171714; background: #f4f1e8; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #f4f1e8; transition: background .3s, color .3s; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 1fr; grid-template-rows: 92px 1fr; }
+.topbar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid rgba(23,23,20,.12); padding: 0 38px; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: 13px; letter-spacing: .18em; font-weight: 800; }
+.brand-mark { width: 30px; height: 30px; border: 1.5px solid currentColor; border-radius: 50%; display: grid; place-items: center; transform: rotate(-20deg); }
+.brand-mark span { width: 18px; height: 1.5px; background: currentColor; position: relative; }
+.brand-mark span::after { content: ''; position: absolute; width: 6px; height: 6px; border: 1.5px solid currentColor; border-radius: 50%; right: -3px; top: -3px; background: #f4f1e8; }
+.tabs { display: flex; background: rgba(23,23,20,.06); padding: 4px; border-radius: 999px; }
+.tab { border: 0; background: transparent; color: #77766e; border-radius: 999px; padding: 9px 24px; font-size: 14px; font-weight: 700; transition: .2s; }
+.tab.active { color: #171714; background: #fff; box-shadow: 0 2px 12px rgba(23,23,20,.08); }
+.icon-button { justify-self: end; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(23,23,20,.12); background: transparent; color: inherit; display: grid; place-items: center; }
+.icon-button svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 76px); padding-bottom: 54px; }
+.result-copy { text-align: center; height: 122px; }
+.eyebrow { margin: 0 0 2px; font-size: 11px; letter-spacing: .24em; color: #88877f; font-weight: 800; }
+.result-copy h1 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(68px, 9vw, 112px); line-height: .95; }
+.object-wrap { width: 270px; height: 270px; display: grid; place-items: center; perspective: 900px; }
+.coin { width: 230px; height: 230px; position: relative; transform-style: preserve-3d; filter: drop-shadow(0 26px 22px rgba(73,62,40,.13)); }
+.coin-heads { transform: rotateY(0deg); }
+.coin-tails { transform: rotateY(0deg); }
+.coin.tails .coin-heads { visibility: hidden; }
+.coin.tails .coin-tails { visibility: visible; }
+.coin:not(.tails) .coin-tails { visibility: hidden; }
+.coin:not(.tails) .coin-heads { visibility: visible; }
+.coin-tails span { transform: none; }
+.coin-tails small { transform: none; }
+.coin.flipping { animation: coin-flip 1.15s cubic-bezier(.25,.75,.25,1); }
+.coin.tails { transform: none; }
+.coin.tails.flipping { animation: coin-flip-tails 1.15s cubic-bezier(.25,.75,.25,1) forwards; }
+@keyframes coin-flip { 0% { transform: translateY(0) rotateY(0) rotateX(0) } 40% { transform: translateY(-42px) rotateY(900deg) rotateX(12deg) } 100% { transform: translateY(0) rotateY(1800deg) rotateX(0) } }
+@keyframes coin-flip-tails { 0% { transform: translateY(0) rotateY(0) rotateX(0) } 40% { transform: translateY(-42px) rotateY(900deg) rotateX(12deg) } 100% { transform: translateY(0) rotateY(1980deg) rotateX(0) } }
+.dice { width: 210px; height: 210px; border-radius: 42px; background: #fbfaf6; border: 1px solid #dedbcf; box-shadow: inset 0 -12px 25px rgba(50,48,40,.07), 0 26px 22px rgba(73,62,40,.12); position: relative; transform-style: preserve-3d; }
+.dice.rolling { animation: dice-roll .9s cubic-bezier(.25,.75,.25,1); }
+@keyframes dice-roll { 0% { transform: rotate(0) translateY(0) } 35% { transform: rotate(140deg) translateY(-32px) } 70% { transform: rotate(300deg) translateY(-8px) } 100% { transform: rotate(360deg) translateY(0) } }
+.pip { width: 28px; height: 28px; border-radius: 50%; background: #25251f; position: absolute; display: none; }
+.p1 { left: 30px; top: 30px } .p2 { left: 91px; top: 30px } .p3 { right: 30px; top: 30px }
+.p4 { left: 30px; top: 91px } .p5 { left: 91px; top: 91px } .p6 { right: 30px; top: 91px }
+.p7 { left: 30px; bottom: 30px } .p8 { left: 91px; bottom: 30px } .p9 { right: 30px; bottom: 30px }
+.dice[data-face="1"] .p5,
+.dice[data-face="2"] .p1, .dice[data-face="2"] .p9,
+.dice[data-face="3"] .p1, .dice[data-face="3"] .p5, .dice[data-face="3"] .p9,
+.dice[data-face="4"] .p1, .dice[data-face="4"] .p3, .dice[data-face="4"] .p7, .dice[data-face="4"] .p9,
+.dice[data-face="5"] .p1, .dice[data-face="5"] .p3, .dice[data-face="5"] .p5, .dice[data-face="5"] .p7, .dice[data-face="5"] .p9,
+.dice[data-face="6"] .p1, .dice[data-face="6"] .p3, .dice[data-face="6"] .p4, .dice[data-face="6"] .p6, .dice[data-face="6"] .p7, .dice[data-face="6"] .p9 { display: block; }
+.hidden { display: none; }
+.toss-button { margin-top: 10px; width: 190px; height: 58px; border: 0; border-radius: 999px; background: #1b1b17; color: #fff; display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 13px; letter-spacing: .12em; font-weight: 800; box-shadow: 0 12px 30px rgba(23,23,20,.14); transition: transform .15s, background .2s; }
+.toss-button:hover { transform: translateY(-2px); }
+.toss-button:active { transform: translateY(1px) scale(.98); }
+.toss-button svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.keyboard-hint { color: #aaa89f; font-size: 11px; margin: 14px 0 0; }
+kbd { border: 1px solid #d4d1c5; border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; background: rgba(255,255,255,.5); font-family: inherit; }
+
+body.dark { background: #1d1d19; color: #f4f1e8; }
+body.dark .topbar { border-color: rgba(244,241,232,.12); }
+body.dark .tabs { background: rgba(255,255,255,.07); }
+body.dark .tab.active { background: #34342f; color: #fff; }
+body.dark .icon-button { border-color: rgba(244,241,232,.15); }
+body.dark .brand-mark span::after { background: #1d1d19; }
+body.dark .toss-button { background: #f4f1e8; color: #1d1d19; }
+body.dark .dice { background: #ece9df; }
+body.dark .history-item { border-color: rgba(244,241,232,.08); }
+
+.coin-face { position: absolute; inset: 0; border-radius: 50%; display: grid; place-content: center; text-align: center; border: 13px solid #d6aa58; background: radial-gradient(circle at 38% 32%, #f3cf78 0 5%, #dfb665 28%, #c99643 76%, #a77834 100%); box-shadow: inset 0 0 0 3px #e9c980, inset 0 0 0 8px rgba(139,96,38,.16); }
+.coin-face::before, .coin-face::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(103,69,29,.28); inset: 18px; }
+.coin-face::after { inset: 24px; border-style: dashed; }
+.coin-face span { font-family: 'Instrument Serif', serif; font-size: 84px; line-height: .8; color: #84612e; text-shadow: 0 1px rgba(255,255,255,.35); }
+.coin-face small { margin-top: 12px; font-size: 10px; letter-spacing: .28em; color: #84612e; }
+
+@media (max-width: 760px) {
+  .app-shell { grid-template-columns: 1fr; grid-template-rows: 76px 1fr; }
+  .topbar { padding: 0 18px; grid-template-columns: 1fr auto 1fr; }
+  .brand span:last-child { display: none; }
+  .tab { padding: 8px 17px; }
+  .stage { min-height: calc(100vh - 76px); padding: 12px 0 24px; }
+  .result-copy { height: 90px; }
+  .result-copy h1 { font-size: 64px; }
+  .object-wrap { width: 220px; height: 220px; }
+  .coin { width: 190px; height: 190px; }
+  .dice { width: 180px; height: 180px; border-radius: 36px; }
+  .p1 { left: 26px; top: 26px } .p2 { left: 76px; top: 26px } .p3 { right: 26px; top: 26px }
+  .p4 { left: 26px; top: 76px } .p5 { left: 76px; top: 76px } .p6 { right: 26px; top: 76px }
+  .p7 { left: 26px; bottom: 26px } .p8 { left: 76px; bottom: 26px } .p9 { right: 26px; bottom: 26px }
+  .coin-face span { font-size: 72px; }
+}
